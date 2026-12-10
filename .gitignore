@@ -1,0 +1,7 @@
+data/
+models/
+work/
+results/*.parquet
+validation/coding_key*
+__pycache__/
+*.numbers

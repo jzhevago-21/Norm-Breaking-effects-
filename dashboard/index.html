@@ -1,0 +1,275 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .nb { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .nb h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .nb h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .nb p { margin: 0; line-height: 1.5; }
+  .nb-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .nb-lede { font-size: var(--cds-font-size-body); max-width: 62rem; }
+  .nb-num { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .nb-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--cds-gap-md); }
+  .nb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .nb-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; }
+  .nb-chart { position: relative; width: 100%; min-height: 260px; }
+  .nb-chart svg { display: block; width: 100%; overflow: visible; }
+  .nb-chart .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .nb-chart .axis path, .nb-chart .axis line { stroke: var(--cds-chart-axis); }
+  .nb-chart .grid line { stroke: var(--cds-chart-grid); }
+  .nb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .nb-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin: var(--cds-gap-sm) 0; }
+  .nb-search { font: inherit; padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background-color: var(--color-bg); color: var(--color-fg); min-width: 12rem; }
+  .nb-tablewrap { overflow-x: auto; max-height: 560px; overflow-y: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .nb-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .nb-table th, .nb-table td { padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); text-align: left; white-space: nowrap; }
+  .nb-table th { position: sticky; top: 0; background: var(--color-panel); font-weight: var(--cds-font-weight-medium); }
+  .nb-table td.r, .nb-table th.r { text-align: right; }
+  .nb-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+  .nb-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--sw); vertical-align: -1px; }
+  .nb-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-lg); }
+</style>
+
+<div class="nb">
+  <header id="top">
+    <h1>Norm-breaking in the Commons, 2019–24</h1>
+    <p class="nb-lede" id="takeaway">Within their own party, MPs with a one-SD higher norm-breaking score saw a <span class="nb-num" data-draw="h1coef" data-source="models" data-field="coef" data-row="0">—</span> point change in their 2024 vote share (95% interval <span class="nb-num" data-draw="h1lo" data-source="models" data-field="lo" data-row="0">—</span> to <span class="nb-num" data-draw="h1hi" data-source="models" data-field="hi" data-row="0">—</span>). <span data-draw="verdict">—</span></p>
+    <p class="nb-muted">Scores come from word embeddings trained on every Commons speech from Dec 2019 to May 2024. The adjusted score compares each speech with the average speech made from the same role (minister, shadow minister, government or opposition backbencher). Validation: in a blind check on hand-coded speeches, the adjusted score ranks speeches coded as norm-breaking above the rest about three times in four (AUC 0.75 on 400 speeches; 0.78 on the 57 coded by the author), and the two coders agreed on 91% (kappa 0.66).</p>
+  </header>
+
+  <section class="nb-tiles" id="tiles">
+    <div class="nb-card" id="tile-h1">
+      <div class="nb-muted">Reward per SD of norm-breaking (within party)</div>
+      <div class="nb-big" data-draw="tile-coef" data-source="models" data-field="coef" data-row="0">—</div>
+      <div class="nb-muted">percentage points of 2024 vote share, <span data-draw="tile-n" data-source="models" data-field="n" data-row="0">—</span> MPs</div>
+    </div>
+    <div class="nb-card" id="tile-mps">
+      <div class="nb-muted">MPs scored (30+ speeches)</div>
+      <div class="nb-big" data-draw="tile-mps" data-source="mp_count">—</div>
+      <div class="nb-muted">across all parties, 2019–24 Parliament</div>
+    </div>
+    <div class="nb-card" id="tile-trend">
+      <div class="nb-muted">Change in mean adjusted score, first half of 2020 to first half of 2024</div>
+      <div class="nb-big" data-draw="tile-trend" data-source="trend_change">—</div>
+      <div class="nb-muted">SD of speech scores; most of the rise is the rebound after the consensual early Covid months</div>
+    </div>
+  </section>
+
+  <section id="models-section">
+    <h2>Estimated reward for norm-breaking, by model</h2>
+    <p class="nb-muted">Point estimate and 95% interval. Unless noted: OLS with party and region fixed effects, seat and role controls, robust SEs. An interval crossing zero means no detectable effect.</p>
+    <div class="nb-chart" id="coef-chart" data-draw="coef" data-source="models"></div>
+  </section>
+
+  <div class="nb-two">
+    <section id="trend-section">
+      <h2>Mean adjusted speech score by half-year</h2>
+      <p class="nb-muted">Speech scores are z-scored over all speeches; 0 is the 2019–24 average for each role.</p>
+      <div class="nb-chart" id="trend-chart" data-draw="trend" data-source="halfyear"></div>
+      <div class="nb-legend" data-draw="trend-legend"></div>
+    </section>
+
+    <section id="scatter-section">
+      <h2>Score and 2024 vote-share change</h2>
+      <div class="nb-controls">
+        <select class="dash-select" id="scatter-party" aria-label="Party for the scatter chart">
+          <option value="Con">Conservative</option>
+          <option value="Lab">Labour</option>
+          <option value="SNP">SNP</option>
+          <option value="LD">Liberal Democrat</option>
+        </select>
+      </div>
+      <p class="nb-muted">One dot per MP who stood again for the same party. Vote-share change is 2024 share minus the party's notional 2019 share on the new boundaries; most of its spread is the national and regional swing.</p>
+      <div class="nb-chart" id="scatter-chart" data-draw="scatter" data-source="mps"></div>
+    </section>
+  </div>
+
+  <section id="table-section">
+    <h2>MP scores</h2>
+    <div class="nb-controls">
+      <select class="dash-select" id="table-party" aria-label="Filter the table by party">
+        <option value="">All parties</option>
+        <option value="Con">Conservative</option>
+        <option value="Lab">Labour</option>
+        <option value="SNP">SNP</option>
+        <option value="LD">Liberal Democrat</option>
+        <option value="other">Other parties</option>
+      </select>
+      <input class="nb-search" id="table-search" type="search" placeholder="Search MP or seat" aria-label="Search MP or seat">
+      <span class="nb-muted" data-draw="table-count"></span>
+    </div>
+    <p class="nb-muted">Sorted by adjusted score, highest first. Institutions = how far the MP's use of the Speaker, Parliament, judges, civil service and Electoral Commission points towards the norm-breaking end (blank under 10 uses). All scores are z-scores.</p>
+    <div class="nb-tablewrap">
+      <table class="nb-table" id="mp-table" data-source="mps" data-row-key="mp">
+        <thead><tr>
+          <th data-field="mp">MP</th><th data-field="party">Party</th><th data-field="constituency_2019">Seat (2019)</th>
+          <th class="r" data-field="speeches">Speeches</th><th class="r" data-field="norm_adjusted_z">Adjusted</th>
+          <th class="r" data-field="norm_raw_z">Raw</th><th class="r" data-field="institutions_alc_z">Institutions</th>
+          <th data-field="outcome_2024">2024</th><th class="r" data-field="vote_share_change_2024">Vote-share change</th>
+        </tr></thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>How the scores are built</summary>
+    <p class="nb-muted">Five word2vec skip-gram models (300 dimensions, window 6) were trained on 235,000 Commons speeches. The norm-breaking axis runs from conventional seeds (honourable, respectfully, grateful, commend, constructive, courtesy, courteous, collegiate, thoughtful, constructively) to norm-breaking seeds (liar, lied, misled, dishonest, hypocrisy, betrayal, disgrace, contempt, cover_up, sham). Each speech's frequency-weighted mean vector is projected onto that axis and averaged over the five models. An MP's score is the length-weighted mean of their speeches of 20+ words. Speeches the Speaker rebuked sit at the 77th percentile of the adjusted score, and swapping in a completely different seed list leaves MP scores correlated at 0.98.</p>
+  </details>
+</div>
+
+<script>
+  window.nbState = { scatterParty: 'Con', tableParty: '', search: '' };
+  const fmt1 = d3.format('+.2f');
+  dash.calc('mp_count', { title: 'MPs scored', description: 'Number of MPs with 30 or more scored speeches.', inputs: ['mps'], fn: (mps) => mps.length });
+  dash.calc('trend_change', { title: 'Change in mean adjusted score, 2020H1 to 2024H1', description: 'Mean role-adjusted speech score in the first half of 2024 minus that in the first half of 2020.', inputs: ['halfyear'],
+    fn: (halfyear) => { const g = (h) => +halfyear.find((r) => r.half_year === h).All; return Math.round((g('2024H1') - g('2020H1')) * 1000) / 1000; } });
+
+  const setText = (name, get) => dash.draw(name, (el) => {
+    const v = get();
+    el.textContent = v == null ? '—' : v;
+  });
+  const row0 = (f) => { const m = dash.data('models'); return m.status === 'ok' && m.data.length ? +m.data[0][f] : null; };
+  setText('h1coef', () => row0('coef') == null ? null : fmt1(row0('coef')));
+  setText('h1lo', () => row0('lo') == null ? null : fmt1(row0('lo')));
+  setText('h1hi', () => row0('hi') == null ? null : fmt1(row0('hi')));
+  setText('tile-coef', () => row0('coef') == null ? null : fmt1(row0('coef')));
+  setText('tile-n', () => row0('n') == null ? null : d3.format(',')(row0('n')));
+  setText('verdict', () => { const lo = row0('lo'), hi = row0('hi'); if (lo == null) return null;
+    return lo < 0 && hi > 0 ? 'The interval spans zero, so there is no detectable reward or penalty.' : (lo > 0 ? 'The interval is above zero: norm-breakers gained.' : 'The interval is below zero: norm-breakers lost ground.'); });
+  setText('tile-mps', () => { const c = dash.data('mp_count'); return c.status === 'ok' && c.data != null ? d3.format(',')(c.data) : null; });
+  setText('tile-trend', () => { const c = dash.data('trend_change'); return c.status === 'ok' && c.data != null ? d3.format('+.2f')(c.data) : null; });
+
+  function tooltip(el) {
+    let t = el.querySelector('.nb-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'nb-tip'; t.hidden = true; el.appendChild(t); }
+    return t;
+  }
+  function placeTip(el, t, x, y) {
+    const w = el.clientWidth; t.hidden = false;
+    const tw = t.offsetWidth; t.style.left = Math.max(0, Math.min(w - tw, x + 12)) + 'px'; t.style.top = Math.max(0, y - 10) + 'px';
+  }
+  function failNote(el, s) { el.replaceChildren(); const p = document.createElement('p'); p.className = 'nb-muted'; p.textContent = s.status === 'error' ? 'This chart could not load its data.' : '—'; el.appendChild(p); }
+
+  // Coefficient plot
+  dash.draw('coef', (el) => {
+    const s = dash.data('models');
+    if (s.status !== 'ok') return failNote(el, s);
+    const rows = s.data.map((r) => ({ label: r.label, n: +r.n, coef: +r.coef, lo: +r.lo, hi: +r.hi }));
+    el.replaceChildren();
+    const W = el.clientWidth || 600, rowH = 30, mt = 8, mb = 34;
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Estimated change in 2024 vote share per SD of norm-breaking score, with 95% intervals, for each model');
+    const probe = svg.append('g').selectAll('text').data(rows).join('text').style('font-size', 'var(--cds-font-size-caption)').text((d) => `${d.label} (n=${d.n})`);
+    const lw = d3.max(probe.nodes(), (n) => n.getComputedTextLength()) || 180; probe.remove();
+    const ml = Math.min(lw + 14, W * 0.5), mr = 16, H = mt + mb + rows.length * rowH;
+    svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+    const ext = d3.extent(rows.flatMap((d) => [d.lo, d.hi, 0]));
+    const x = d3.scaleLinear().domain(ext).nice().range([ml, W - mr]);
+    const y = d3.scaleBand().domain(rows.map((d) => d.label)).range([mt, H - mb]).padding(0.3);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - ml) / 80))).tickSize(-(H - mb - mt)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - ml) / 80))).tickFormat(d3.format('+.1f')));
+    svg.append('text').attr('x', (ml + W - mr) / 2).attr('y', H - 4).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('Points of 2024 vote share per 1 SD higher score');
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', mt).attr('y2', H - mb).style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1);
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d) => `translate(0,${y(d.label) + y.bandwidth() / 2})`);
+    g.append('text').attr('x', ml - 10).attr('dy', '0.35em').attr('text-anchor', 'end').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', (d, i) => i === 0 ? 600 : 400).text((d) => `${d.label} (n=${d.n})`);
+    g.append('line').attr('x1', (d) => x(d.lo)).attr('x2', (d) => x(d.hi)).style('stroke', dash.colors[0]).style('stroke-width', 2).style('stroke-linecap', 'round');
+    g.append('circle').attr('cx', (d) => x(d.coef)).attr('r', 5).style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').style('stroke-width', 2);
+    const tip = tooltip(el);
+    g.append('rect').attr('x', ml).attr('y', -rowH / 2).attr('width', W - ml - mr).attr('height', rowH).style('fill', 'transparent')
+      .on('pointermove', (ev, d) => { tip.textContent = `${d.label}: ${fmt1(d.coef)} (${fmt1(d.lo)} to ${fmt1(d.hi)}), n=${d.n}`; const [px, py] = d3.pointer(ev, el); placeTip(el, tip, px, py); })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+
+  // Trend chart
+  const SERIES = [['All', 'All MPs'], ['Con', 'Conservative'], ['Lab', 'Labour'], ['SNP', 'SNP']];
+  dash.draw('trend-legend', (el) => {
+    el.replaceChildren(...SERIES.map(([k, lab], i) => { const s = document.createElement('span'); s.style.setProperty('--sw', dash.colors[i]); s.textContent = lab; return s; }));
+  });
+  dash.draw('trend', (el) => {
+    const s = dash.data('halfyear');
+    if (s.status !== 'ok') return failNote(el, s);
+    const rows = s.data.map((r) => ({ h: r.half_year, All: +r.All, Con: +r.Con, Lab: +r.Lab, SNP: +r.SNP, n: +r.speeches }));
+    el.replaceChildren();
+    const W = el.clientWidth || 400, H = 240, ml = 44, mr = 12, mt = 10, mb = 28;
+    const svg = d3.select(el).append('svg').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Mean role-adjusted speech score by half-year for all MPs, Conservatives, Labour and the SNP');
+    const x = d3.scalePoint().domain(rows.map((d) => d.h)).range([ml, W - mr]);
+    const vals = rows.flatMap((d) => SERIES.map(([k]) => d[k]));
+    const y = d3.scaleLinear().domain(d3.extent(vals.concat(0))).nice().range([H - mb, mt]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - ml - mr)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('+.1f'))).call((g) => g.select('.domain').remove());
+    const every = W < 420 ? 2 : 1;
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickValues(rows.map((d) => d.h).filter((_, i) => i % every === 0)).tickFormat((h) => h.slice(0, 4) + ' ' + h.slice(4)));
+    SERIES.forEach(([k], i) => {
+      svg.append('path').datum(rows).attr('d', d3.line().x((d) => x(d.h)).y((d) => y(d[k]))).style('fill', 'none').style('stroke', dash.colors[i]).style('stroke-width', 2);
+      svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (d) => x(d.h)).attr('cy', (d) => y(d[k])).attr('r', 3).style('fill', dash.colors[i]);
+    });
+    const tip = tooltip(el);
+    const cross = svg.append('line').attr('y1', mt).attr('y2', H - mb).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+    svg.append('rect').attr('x', ml).attr('y', mt).attr('width', W - ml - mr).attr('height', H - mt - mb).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px, py] = d3.pointer(ev, el); const step = x.step();
+        const i = Math.max(0, Math.min(rows.length - 1, Math.round((px - ml) / step))); const d = rows[i];
+        cross.attr('x1', x(d.h)).attr('x2', x(d.h)).style('opacity', 1);
+        tip.textContent = `${d.h.slice(0, 4)} ${d.h.slice(4)}: ` + SERIES.map(([k, lab]) => `${lab} ${fmt1(d[k])}`).join(' · ') + ` (${d3.format(',')(d.n)} speeches)`;
+        placeTip(el, tip, px, py);
+      })
+      .on('pointerleave', () => { tip.hidden = true; cross.style('opacity', 0); });
+  });
+
+  // Scatter
+  dash.draw('scatter', (el) => {
+    const s = dash.data('mps');
+    if (s.status !== 'ok') return failNote(el, s);
+    const party = window.nbState.scatterParty;
+    const rows = s.data.filter((r) => r.party === party && r.vote_share_change_2024 != null && r.vote_share_change_2024 !== '')
+      .map((r) => ({ mp: r.mp, seat: r.constituency_2019, x: +r.norm_adjusted_z, y: +r.vote_share_change_2024 }));
+    el.replaceChildren();
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'nb-muted'; p.textContent = 'No MPs from this party stood again.'; el.appendChild(p); return; }
+    const W = el.clientWidth || 400, H = 260, ml = 44, mr = 12, mt = 10, mb = 34;
+    const svg = d3.select(el).append('svg').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `Adjusted norm-breaking score against 2024 vote-share change, ${party} MPs who stood again`);
+    const x = d3.scaleLinear().domain(d3.extent(rows, (d) => d.x)).nice().range([ml, W - mr]);
+    const y = d3.scaleLinear().domain(d3.extent(rows, (d) => d.y)).nice().range([H - mb, mt]);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - ml - mr)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('+d'))).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))).tickFormat(d3.format('+.1f')));
+    svg.append('text').attr('x', (ml + W - mr) / 2).attr('y', H - 4).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('Adjusted norm-breaking score (z)');
+    const pts = svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.y)).attr('r', 4)
+      .style('fill', dash.colors[0]).style('fill-opacity', 0.7).style('stroke', 'var(--color-bg)').style('stroke-width', 1);
+    const tip = tooltip(el);
+    const vor = d3.Delaunay.from(rows, (d) => x(d.x), (d) => y(d.y));
+    svg.append('rect').attr('x', ml).attr('y', mt).attr('width', W - ml - mr).attr('height', H - mt - mb).style('fill', 'transparent')
+      .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev, el); const d = rows[vor.find(px, py)];
+        pts.attr('r', (p) => p === d ? 6 : 4);
+        tip.textContent = `${d.mp} (${d.seat}): score ${fmt1(d.x)}, vote share ${d3.format('+.1f')(d.y)} pts`; placeTip(el, tip, px, py); })
+      .on('pointerleave', () => { tip.hidden = true; pts.attr('r', 4); });
+  });
+
+  // Table
+  const MAIN = ['Con', 'Lab', 'SNP', 'LD'];
+  dash.draw('table', (tb) => {
+    const s = dash.data('mps');
+    tb.replaceChildren();
+    if (s.status !== 'ok') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 9; td.textContent = s.status === 'error' ? 'The table could not load its data.' : '—'; return; }
+    const st = window.nbState, q = st.search.trim().toLowerCase();
+    const rows = s.data.filter((r) => (!st.tableParty || (st.tableParty === 'other' ? !MAIN.includes(r.party) : r.party === st.tableParty))
+      && (!q || (r.mp || '').toLowerCase().includes(q) || (r.constituency_2019 || '').toLowerCase().includes(q)))
+      .sort((a, b) => +b.norm_adjusted_z - +a.norm_adjusted_z);
+    const num = (v, f) => (v == null || v === '' ? '' : f(+v));
+    for (const r of rows) {
+      const tr = tb.insertRow();
+      const cells = [[r.mp], [r.party], [r.constituency_2019], [num(r.speeches, d3.format(',')), 'r'], [num(r.norm_adjusted_z, fmt1), 'r'],
+        [num(r.norm_raw_z, fmt1), 'r'], [num(r.institutions_alc_z, fmt1), 'r'], [r.outcome_2024], [num(r.vote_share_change_2024, d3.format('+.1f')), 'r']];
+      for (const [v, c] of cells) { const td = tr.insertCell(); td.textContent = v ?? ''; if (c) td.className = c; }
+    }
+  });
+  dash.draw('table-count', (el) => {
+    const s = dash.data('mps'); if (s.status !== 'ok') { el.textContent = ''; return; }
+    const st = window.nbState, q = st.search.trim().toLowerCase();
+    const n = s.data.filter((r) => (!st.tableParty || (st.tableParty === 'other' ? !MAIN.includes(r.party) : r.party === st.tableParty))
+      && (!q || (r.mp || '').toLowerCase().includes(q) || (r.constituency_2019 || '').toLowerCase().includes(q))).length;
+    el.textContent = `${n} MPs`;
+  });
+
+  document.querySelectorAll('#scatter-party').forEach((sel) => sel.addEventListener('change', () => { window.nbState.scatterParty = sel.value; dash.draw('scatter'); }));
+  document.querySelectorAll('#table-party').forEach((sel) => sel.addEventListener('change', () => { window.nbState.tableParty = sel.value; dash.draw('table'); dash.draw('table-count'); }));
+  document.querySelectorAll('#table-search').forEach((inp) => inp.addEventListener('input', () => { window.nbState.search = inp.value; dash.draw('table'); dash.draw('table-count'); }));
+</script>

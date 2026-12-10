@@ -1,0 +1,22 @@
+variant,pole,r,rank_r
+drop honourable,conventional,0.999,0.998
+drop respectfully,conventional,0.998,0.998
+drop grateful,conventional,0.998,0.998
+drop commend,conventional,0.998,0.997
+drop constructive,conventional,0.999,0.999
+drop courtesy,conventional,0.999,0.999
+drop courteous,conventional,0.999,0.998
+drop collegiate,conventional,0.999,0.999
+drop thoughtful,conventional,0.999,0.999
+drop constructively,conventional,0.998,0.998
+drop liar,norm_breaking,0.996,0.995
+drop lied,norm_breaking,0.998,0.997
+drop misled,norm_breaking,0.999,0.998
+drop dishonest,norm_breaking,0.998,0.998
+drop hypocrisy,norm_breaking,0.998,0.998
+drop betrayal,norm_breaking,0.997,0.996
+drop disgrace,norm_breaking,0.998,0.997
+drop contempt,norm_breaking,0.999,0.999
+drop cover_up,norm_breaking,0.998,0.998
+drop sham,norm_breaking,0.999,0.998
+second seed list,both,0.976,0.972

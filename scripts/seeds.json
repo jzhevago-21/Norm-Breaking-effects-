@@ -1,0 +1,7 @@
+{
+  "_note": "Seed words for the norm-breaking axis. Edit and rerun 08_scores.py. Revised list proposed 10 Dec 2026 after seed review.",
+  "conventional": ["honourable", "respectfully", "grateful", "commend", "constructive", "courtesy",
+                   "courteous", "collegiate", "thoughtful", "constructively"],
+  "norm_breaking": ["liar", "lied", "misled", "dishonest", "hypocrisy", "betrayal", "disgrace",
+                    "contempt", "cover_up", "sham"]
+}
