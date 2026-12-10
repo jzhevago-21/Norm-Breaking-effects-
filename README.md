@@ -2,6 +2,8 @@
 
 **Author:** Juliana Zhevago ([jzhevago@gmail.com](mailto:jzhevago@gmail.com))
 
+Code written with Claude Code (AI-assisted); research design, seed selection and hand-coding by the author.
+
 This project asks whether MPs whose speech broke Commons norms in the 2019–24 Parliament did better at the 2024 general election than colleagues in the same party.
 
 It builds a word-embedding measure of norm-breaking language from every Commons speech made between December 2019 and May 2024, 235,000 speeches in all. It validates the measure against hand-coded speeches and Speaker rebukes, then tests it against constituency results.
