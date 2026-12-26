@@ -34,8 +34,8 @@ It builds a word-embedding measure of norm-breaking language from every Commons 
 
 | Check | Result |
 |---|---|
-| Hand-coded speeches, author (57 speeches) | AUC 0.78 |
-| Hand-coded speeches, second coder (400 stratified speeches) | AUC 0.75; agreement with the author 91%, Cohen's κ 0.66 |
+| Hand-coded speeches, author (57 speeches) | AUC 0.78 (95% interval 0.55 to 0.98, wide because the sample is small) |
+| Speeches coded by a second coder (Claude, an AI model; 400 stratified speeches) | AUC 0.75; agreement with the author 91%, Cohen's κ 0.66, on the 57 speeches both coded |
 | Speeches rebuked by the Chair (78) | Median at the 77th percentile; 54% in the top quarter |
 | Leave-one-seed-out / a different seed list | MP scores r ≥ 0.996 / r = 0.976 |
 
